@@ -1,0 +1,8 @@
+{
+ "interfaces": {
+  "Vxlan1": {
+   "srcIpIntf": "Loopback1",
+   "udpPort": 4789
+  }
+ }
+}

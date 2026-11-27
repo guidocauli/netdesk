@@ -1,0 +1,10 @@
+{
+ "state": "active",
+ "negStatus": "connected",
+ "peerLinkStatus": "up",
+ "localIntfStatus": "up",
+ "domainId": "mlag-leaf12",
+ "localInterface": "Vlan4094",
+ "peerAddress": "10.255.255.2",
+ "peerLink": "Port-Channel10"
+}

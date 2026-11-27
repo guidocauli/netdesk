@@ -1,0 +1,8 @@
+dist/
+*.db
+*.db-wal
+*.db-shm
+credentials.age
+*.key
+node_modules/
+*.syso

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=NetDesk
+GenericName=Network mapper
+GenericName[it]=Mappatura della rete
+Comment=Network inventory, map and reconciliation
+Comment[it]=Inventario, mappa e riconciliazione della rete
+Exec=netdesk-gui
+Icon=netdesk
+Terminal=false
+Categories=Network;Monitor;
+Keywords=network;inventory;ip;dns;vlan;vxlan;lldp;iso27001;rete;inventario;
+StartupWMClass=NetDesk
+StartupNotify=true

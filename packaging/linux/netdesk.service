@@ -1,0 +1,40 @@
+# NetDesk - Guido Cauli <guido.cauli@gmail.com>
+# REST API e interfaccia web (netdesk serve). Non attivo dopo l'installazione:
+#   1. configurazione in /etc/netdesk/netdesk.yaml, di proprietà dell'utente netdesk
+#      (database sotto /var/lib/netdesk, credentials.key_file per le credenziali)
+#   2. systemctl enable --now netdesk
+[Unit]
+Description=NetDesk - mappatura della rete (API e interfaccia web)
+Documentation=file:///usr/share/doc/netdesk/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=netdesk
+Group=netdesk
+Environment=NETDESK_HOME=/etc/netdesk
+ExecStart=@BINDIR@/netdesk -c /etc/netdesk/netdesk.yaml serve
+Restart=on-failure
+RestartSec=5
+StateDirectory=netdesk
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/netdesk
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

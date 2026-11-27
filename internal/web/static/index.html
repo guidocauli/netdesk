@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- NetDesk - Guido Cauli <guido.cauli@gmail.com> -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetDesk</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<!-- Con questo id Cytoscape non inserisce un <style> in linea, che la CSP bloccherebbe. -->
+<link rel="stylesheet" href="cytoscape.css" id="__________cytoscape_stylesheet">
+<script src="cytoscape.min.js" defer></script>
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/dashboard"><img src="favicon.png" alt="" width="28" height="28"><span>NetDesk</span></a>
+  <nav id="nav">
+    <a href="#/dashboard" data-view="dashboard">Riepilogo</a>
+    <a href="#/map" data-view="map">Mappa</a>
+    <a href="#/assets" data-view="assets">Inventario</a>
+    <a href="#/ips" data-view="ips">Indirizzi</a>
+    <a href="#/vlans" data-view="vlans">VLAN</a>
+    <a href="#/vxlan" data-view="vxlan">VXLAN</a>
+    <a href="#/findings" data-view="findings">Incongruenze</a>
+    <a href="#/vulns" data-view="vulns">Vulnerabilità</a>
+    <a href="/help/" target="_blank" rel="noopener">Guida</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<dialog id="token-dialog">
+  <form method="dialog" id="token-form">
+    <h2>Accesso</h2>
+    <p>Questa installazione di NetDesk richiede il token dell'API.</p>
+    <label>Token <input type="password" id="token-input" autocomplete="off" required></label>
+    <menu><button type="submit" class="primary">Entra</button></menu>
+  </form>
+</dialog>
+<footer class="foot" id="foot">NetDesk - Guido Cauli &lt;guido.cauli@gmail.com&gt;</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# NetDesk - Guido Cauli <guido.cauli@gmail.com>
+# Aggiornamento del database delle vulnerabilità (OSV) e confronto con i
+# pacchetti degli asset. Avviato da netdesk-vulns.timer.
+[Unit]
+Description=NetDesk - aggiornamento e controllo delle vulnerabilità note
+Documentation=file:///usr/share/doc/netdesk/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=netdesk
+Group=netdesk
+Environment=NETDESK_HOME=/etc/netdesk
+ExecStart=@BINDIR@/netdesk -c /etc/netdesk/netdesk.yaml vulns update
+ExecStart=@BINDIR@/netdesk -c /etc/netdesk/netdesk.yaml vulns check
+# Il primo download dell'archivio Ubuntu (circa 800 MB) richiede qualche minuto.
+TimeoutStartSec=1h
+Nice=10
+IOSchedulingClass=idle
+StateDirectory=netdesk
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/netdesk
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=

@@ -1,0 +1,13 @@
+# NetDesk - Guido Cauli <guido.cauli@gmail.com>
+# Ogni notte: database delle vulnerabilità aggiornato e pacchetti confrontati.
+# Non attivo dopo l'installazione: systemctl enable --now netdesk-vulns.timer
+[Unit]
+Description=NetDesk - controllo notturno delle vulnerabilità note
+
+[Timer]
+OnCalendar=*-*-* 03:30
+RandomizedDelaySec=30m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

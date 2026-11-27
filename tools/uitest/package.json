@@ -1,0 +1,7 @@
+{
+  "name": "netdesk-uitest",
+  "private": true,
+  "description": "NetDesk - Guido Cauli <guido.cauli@gmail.com> - prove dell'interfaccia in Chrome headless",
+  "type": "module",
+  "dependencies": { "puppeteer-core": "^23.0.0" }
+}

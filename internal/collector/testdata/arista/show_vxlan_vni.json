@@ -1,0 +1,27 @@
+{
+ "vxlanIntfs": {
+  "Vxlan1": {
+   "vniBindings": {
+    "10100": {
+     "vlan": 100,
+     "dynamicVlan": false,
+     "source": "static",
+     "interfaces": {}
+    },
+    "10010": {
+     "vlan": 10,
+     "dynamicVlan": false,
+     "source": "static",
+     "interfaces": {}
+    }
+   },
+   "vniBindingsToVrf": {
+    "50001": {
+     "vrfName": "PROD",
+     "vlan": 1199,
+     "source": "evpn"
+    }
+   }
+  }
+ }
+}

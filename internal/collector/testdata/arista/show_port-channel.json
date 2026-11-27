@@ -1,0 +1,11 @@
+{
+ "portChannels": {
+  "Port-Channel1": {
+   "activePorts": {
+    "Ethernet1": {},
+    "Ethernet2": {}
+   },
+   "inactivePorts": {}
+  }
+ }
+}

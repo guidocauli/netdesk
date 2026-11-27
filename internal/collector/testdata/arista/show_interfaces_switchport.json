@@ -1,0 +1,44 @@
+{
+ "switchports": {
+  "Ethernet1": {
+   "switchportInfo": {
+    "mode": "trunk",
+    "trunkingNativeVlanId": 1,
+    "trunkAllowedVlans": "10-15,100",
+    "accessVlanId": 1
+   }
+  },
+  "Ethernet2": {
+   "switchportInfo": {
+    "mode": "trunk",
+    "trunkingNativeVlanId": 1,
+    "trunkAllowedVlans": "ALL",
+    "accessVlanId": 1
+   }
+  },
+  "Ethernet3": {
+   "switchportInfo": {
+    "mode": "access",
+    "accessVlanId": 100,
+    "trunkingNativeVlanId": 1,
+    "trunkAllowedVlans": "ALL"
+   }
+  },
+  "Ethernet4": {
+   "switchportInfo": {
+    "mode": "trunk",
+    "trunkingNativeVlanId": 1,
+    "trunkAllowedVlans": "NONE",
+    "accessVlanId": 1
+   }
+  },
+  "Port-Channel1": {
+   "switchportInfo": {
+    "mode": "trunk",
+    "trunkingNativeVlanId": 1,
+    "trunkAllowedVlans": "10-x",
+    "accessVlanId": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,33 @@
+.\" NetDesk - Guido Cauli <guido.cauli@gmail.com>
+.TH NETDESK-GUI 1 "2026" "NetDesk" "Comandi dell'utente"
+.SH NOME
+netdesk\-gui \- interfaccia grafica di NetDesk
+.SH SINTASSI
+.B netdesk\-gui
+[\fB\-c\fR \fIfile.yaml\fR | \fB\-url\fR \fIURL\fR [\fB\-token\-file\fR \fIfile\fR] [\fB\-ca\fR \fIfile.pem\fR]]
+.SH DESCRIZIONE
+Interfaccia grafica nativa di NetDesk: riepilogo, mappa, inventario, indirizzi,
+reti, VLAN, VXLAN, incongruenze, collegamenti, scansioni e registro, con le
+funzioni di gestione. Senza opzioni chiede come connettersi.
+.SH OPZIONI
+.TP
+.BI \-c " file.yaml"
+apre direttamente il database della configurazione locale
+.TP
+.BI \-url " URL"
+si collega a un server \fBnetdesk serve\fR (https consigliato)
+.TP
+.BI \-token\-file " file"
+file con il token API, con permessi 0600; in alternativa \fBNETDESK_TOKEN\fR
+.TP
+.BI \-ca " file.pem"
+CA aggiuntiva per il certificato del server
+.TP
+.B \-version
+mostra la versione
+.SH GUIDA
+F1 apre la guida in linea sull'argomento della scheda corrente.
+.SH VEDERE ANCHE
+.BR netdesk (1)
+.SH AUTORE
+Guido Cauli <guido.cauli@gmail.com>

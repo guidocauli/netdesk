@@ -1,0 +1,54 @@
+.\" NetDesk - Guido Cauli <guido.cauli@gmail.com>
+.TH NETDESK 1 "2026" "NetDesk" "Comandi dell'utente"
+.SH NOME
+netdesk \- mappatura e inventario della rete
+.SH SINTASSI
+.B netdesk
+[\fB\-c\fR \fIfile.yaml\fR] \fIcomando\fR [\fIopzioni\fR]
+.SH DESCRIZIONE
+.B netdesk
+raccoglie i dati dalle sorgenti (Proxmox, vSphere, nmap, DNS, LDAP, SNMP,
+Arista, DHCP, OPNsense), riconcilia, produce i report, gestisce asset e reti
+e avvia la REST API con l'interfaccia web (\fBnetdesk serve\fR).
+.PP
+La guida completa è nel programma: \fBnetdesk help\fR elenca gli argomenti,
+\fBnetdesk help\fR \fIargomento\fR ne mostra uno, \fBnetdesk help \-\-search\fR
+\fIparole\fR cerca. La stessa guida è in \fBnetdesk\-gui\fR (F1) e in
+\fBnetdesk serve\fR su /help/.
+.SH COMANDI PRINCIPALI
+.TP
+.B init, migrate
+configurazione di esempio e schema del database
+.TP
+.B creds keygen|list|set|rm
+credenziali cifrate delle sorgenti
+.TP
+.B scan \fIsorgente\fR|all
+raccolta e riconciliazione
+.TP
+.B findings, ips, vlans, vxlan, links
+report
+.TP
+.B asset, finding, networks, actions
+gestione e registro delle azioni
+.TP
+.B serve [\-\-no\-web]
+REST API e interfaccia web
+.SH AMBIENTE
+.TP
+.B NETDESK_HOME
+cartella di configurazione
+.TP
+.B NETDESK_PASSPHRASE
+passphrase delle credenziali (sconsigliata)
+.SH FILE
+.TP
+.I ~/.config/netdesk/netdesk.yaml
+configurazione predefinita su Linux
+.TP
+.I /etc/netdesk/netdesk.yaml
+configurazione del servizio netdesk.service
+.SH VEDERE ANCHE
+.BR netdesk\-gui (1)
+.SH AUTORE
+Guido Cauli <guido.cauli@gmail.com>
